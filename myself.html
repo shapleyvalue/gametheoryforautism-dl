@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏个人中心 - 电脑版</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #ffd700;
+            --secondary-color: #4b0082;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --sidebar-bg: #252525;
+            --text-primary: #fff;
+            --text-secondary: #aaa;
+            --border-color: #333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+        }
+        
+        /* 顶部导航栏 */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--sidebar-bg);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-right: 30px;
+        }
+        
+        .search-container {
+            flex-grow: 1;
+            position: relative;
+            max-width: 600px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            background-color: var(--border-color);
+            border: none;
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--primary-color);
+            background-color: #333;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 10px;
+            margin-left: auto;
+        }
+        
+        .action-btn {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .action-btn:hover {
+            background-color: var(--border-color);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--primary-color);
+            color: #000;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notification-container {
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+        }
+        
+        .sidebar {
+            background-color: var(--sidebar-bg);
+            padding: 20px;
+            border-right: 1px solid var(--border-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .main-content {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: calc(100vh - 60px);
+        }
+        
+        .header {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(to right, var(--secondary-color), #000080);
+            padding: 30px;
+            color: white;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: all 0.5s ease;
+        }
+        
+        .header:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: rgba(0, 0, 0, 0.3);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .back-btn:hover {
+            transform: translateX(-3px);
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        
+        .user-info {
+            display: flex;
+            margin-top: 40px;
+        }
+        
+        .avatar-container {
+            position: relative;
+            margin-right: 25px;
+        }
+        
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            object-fit: cover;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        
+        .online-status {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 15px;
+            height: 15px;
+            background-color: #00ff00;
+            border-radius: 50%;
+            border: 2px solid var(--sidebar-bg);
+        }
+        
+        .user-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+        
+        .user-id {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+        
+        .user-desc {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.5;
+        }
+        
+        .follow-btn {
+            background-color: var(--primary-color);
+            color: #000;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .follow-btn:hover {
+            background-color: #ffc800;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(255, 200, 0, 0.3);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 30px;
+            text-align: center;
+            gap: 40px;
+        }
+        
+        .stat {
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 10px;
+            border-radius: 6px;
+        }
+        
+        .stat:hover {
+            transform: translateY(-3px);
+            background-color: rgba(255, 215, 0, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .tab-bar {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-top: 15px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        
+        .tab-bar::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            white-space: nowrap;
+        }
+        
+        .tab.active {
+            color: var(--primary-color);
+        }
+        
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .tab:hover {
+            color: var(--text-primary);
+        }
+        
+        .content {
+            padding: 20px 0;
+        }
+        
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .game-item {
+            background-color: var(--sidebar-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .game-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .game-cover {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            transition: all 0.3s;
+        }
+        
+        .game-item:hover .game-cover {
+            transform: scale(1.05);
+        }
+        
+        .game-info {
+            padding: 12px;
+        }
+        
+        .game-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .game-title i {
+            color: var(--primary-color);
+            font-size: 14px;
+        }
+        
+        .game-hours {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .game-rating {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: var(--primary-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .badges {
+            display: flex;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .badge {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .badge:hover {
+            background-color: #5a1199;
+            transform: translateY(-2px);
+        }
+        
+        .sidebar-nav {
+            margin-top: 30px;
+            flex-grow: 1;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            border-radius: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-item.active {
+            background-color: var(--border-color);
+            color: var(--primary-color);
+        }
+        
+        .nav-item:hover {
+            background-color: var(--border-color);
+            color: var(--text-primary);
+        }
+        
+        .nav-icon {
+            font-size: 20px;
+            margin-right: 10px;
+            width: 24px;
+            text-align: center;
+        }
+        
+        .nav-label {
+            font-size: 16px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            margin: 20px 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .recent-activity {
+            margin-top: 30px;
+        }
+        
+        .activity-item {
+            display: flex;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: var(--border-color);
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        
+        .activity-item:hover {
+            background-color: #333;
+            transform: translateX(5px);
+        }
+        
+        .activity-icon {
+            font-size: 18px;
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .activity-text {
+            font-size: 14px;
+        }
+        
+        .activity-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+        
+        .progress-container {
+            margin-top: 20px;
+        }
+        
+        .progress-title {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background-color: var(--border-color);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), #ff8c00);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        
+        .game-completion {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        .sidebar-footer {
+            font-size: 12px;
+            color: #666;
+            text-align: center;
+            padding: 10px 0;
+            margin-top: auto;
+        }
+        
+        .game-tag {
+            display: inline-block;
+            background-color: var(--border-color);
+            color: var(--text-secondary);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            transition: all 0.3s;
+        }
+        
+        .game-tag:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background-color: var(--border-color);
+            color: var(--text-secondary);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn.active {
+            background-color: var(--secondary-color);
+            color: var(--text-primary);
+        }
+        
+        .filter-btn:hover {
+            background-color: #444;
+            color: var(--text-primary);
+        }
+        
+        .sort-select {
+            background-color: var(--border-color);
+            color: var(--text-secondary);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-left: auto;
+            transition: all 0.3s;
+        }
+        
+        .sort-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--primary-color);
+        }
+        
+        .game-platform {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .game-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+        
+        .game-progress-fill {
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 0 0 0 4px;
+        }
+        
+        .game-completion-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: var(--primary-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .game-item:hover .game-completion-badge {
+            opacity: 1;
+        }
+        
+        .theme-switcher {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--secondary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        
+        .theme-switcher:hover {
+            transform: scale(1.1);
+        }
+        
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background-color: var(--sidebar-bg);
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+        .dropdown-item {
+            color: var(--text-primary);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--border-color);
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .header {
+                height: auto;
+                padding: 20px;
+            }
+            
+            .user-info {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .stats {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .filter-bar {
+                justify-content: center;
+            }
+            
+            .sort-select {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="top-nav">
+        <div class="logo">我的主页</div>
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="搜索游戏、玩家或内容...">
+        </div>
+        <div class="user-actions">
+            <div class="notification-container">
+                <button class="action-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+            </div>
+            <button class="action-btn">
+                <i class="fas fa-envelope"></i>
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-nav">
+                <div class="nav-item active">
+                    <div class="nav-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="nav-label"><a href="index.html">回到首页</a></div>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="nav-label">游戏库</div>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="nav-label">成就</div>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="nav-label">好友</div>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="nav-label">统计</div>
+                </div>
+                <div class="nav-item">
+                    <div class="nav-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="nav-label">设置</div>
+                </div>
+            </div>
+            
+            <div class="recent-activity">
+                <div class="section-title">
+                    <i class="fas fa-clock"></i>最近动态
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div>
+                        <div class="activity-text">获得了《艾尔登法环》的白金奖杯</div>
+                        <div class="activity-time">2小时前</div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div>
+                        <div class="activity-text">开始游玩《塞尔达传说：王国之泪》</div>
+                        <div class="activity-time">1天前</div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <div class="activity-text">《巫师3》游戏时长达到200小时</div>
+                        <div class="activity-time">3天前</div>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <div class="activity-text">完成了《只狼》的最终BOSS无伤挑战</div>
+                        <div class="activity-time">1周前</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-title">
+                    <i class="fas fa-chart-pie"></i>本月游戏进度
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%;"></div>
+                </div>
+                <div class="game-completion">
+                    <span>65%</span>
+                    <span>本月目标: 80%</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                © 2026 游戏个人中心 | 版本 2.2.0
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="header">
+                <div class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <div class="user-info">
+                    <div class="avatar-container">
+                        <img src="https://via.placeholder.com/120" alt="头像" class="avatar">
+                        <div class="online-status"></div>
+                    </div>
+                    <div class="info">
+                        <div class="user-name">
+                            <i class="fas fa-crown"></i>游戏玩家
+                        </div>
+                        <div class="user-id">ID: gameplayer123</div>
+                        <div class="user-desc">硬核玩家 | 成就猎人 | 100%完成度强迫症 | 喜欢开放世界和角色扮演游戏 | 正在挑战《艾尔登法环》无伤通关 | 已完成42款游戏的白金奖杯</div>
+                        <div class="badges">
+                            <span class="badge">
+                                <i class="fas fa-trophy"></i>白金玩家
+                            </span>
+                            <span class="badge">
+                                <i class="fas fa-bolt"></i>首发党
+                            </span>
+                            <span class="badge">
+                                <i class="fas fa-stopwatch"></i>速通大师
+                            </span>
+                            <span class="badge">
+                                <i class="fas fa-box-open"></i>收藏家
+                            </span>
+                            <span class="badge">
+                                <i class="fas fa-fire"></i>挑战者
+                            </span>
+                        </div>
+                        <button class="follow-btn">
+                            <i class="fas fa-plus"></i>关注
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-bar">
+                <button class="filter-btn active">全部</button>
+                <button class="filter-btn">进行中</button>
+                <button class="filter-btn">已完成</button>
+                <button class="filter-btn">白金</button>
+                <button class="filter-btn">最近游玩</button>
+                <select class="sort-select">
+                    <option>按名称排序</option>
+                    <option>按时间排序</option>
+                    <option>按评分排序</option>
+                    <option>按游戏时长排序</option>
+                </select>
+            </div>
+            
+            <div class="tab-bar">
+                <div class="tab active">游戏库</div>
+                <div class="tab">成就</div>
+                <div class="tab">收藏</div>
+                <div class="tab">截图</div>
+                <div class="tab">直播</div>
+                <div class="tab">愿望单</div>
+            </div>
+            
+            <div class="content">
+                <div class="game-grid">
+                    <div class="game-item">
+                        <img src="https://via.placeholder.com/280x160/4b0082/ffffff?text=Elden+Ring" alt="游戏封面" class="game-cover">
+                        <div class="game-platform">
+                            <i class="fab fa-steam"></i>
+                        </div>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i> 4.8
+                        </div>
+                        <div class="game-progress">
+                            <div class="game-progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="game-completion-badge">
+                            <i class="fas fa-trophy"></i> 100%
+                        </div>
+                        <div class="game-info">
+                            <div class="game-title">
+                                <i class="fas fa-trophy"></i>艾尔登法环
+                            </div>
+                            <div class="game-hours">120小时 | 100%完成度</div>
+                            <div>
+                                <span class="game-tag">开放世界</span>
+                                <span class="game-tag">角色扮演</span>
+                                <span class="game-tag">困难</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="https://via.placeholder.com/280x160/000080/ffffff?text=Zelda" alt="游戏封面" class="game-cover">
+                        <div class="game-platform">
+                            <i class="fab fa-nintendo-switch"></i>
+                        </div>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i> 4.9
+                        </div>
+                        <div class="game-progress">
+                            <div class="game-progress-fill" style="width: 65%;"></div>
+                        </div>
+                        <div class="game-completion-badge">
+                            <i class="fas fa-play"></i> 65%
+                        </div>
+                        <div class="game-info">
+                            <div class="game-title">
+                                <i class="fas fa-gamepad"></i>塞尔达传说：王国之泪
+                            </div>
+                            <div class="game-hours">85小时 | 正在进行中</div>
+                            <div>
+                                <span class="game-tag">开放世界</span>
+                                <span class="game-tag">冒险</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="https://via.placeholder.com/280x160/333333/ffffff?text=Witcher+3" alt="游戏封面" class="game-cover">
+                        <div class="game-platform">
+                            <i class="fab fa-steam"></i>
+                        </div>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i> 4.7
+                        </div>
+                        <div class="game-progress">
+                            <div class="game-progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="game-completion-badge">
+                            <i class="fas fa-trophy"></i> 100%
+                        </div>
+                        <div class="game-info">
+                            <div class="game-title">
+                                <i class="fas fa-trophy"></i>巫师3：狂猎
+                            </div>
+                            <div class="game-hours">210小时 | 100%完成度</div>
+                            <div>
+                                <span class="game-tag">角色扮演</span>
+                                <span class="game-tag">开放世界</span>
+                                <span class="game-tag">剧情</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="https://via.placeholder.com/280x160/ff4500/ffffff?text=FFVII" alt="游戏封面" class="game-cover">
+                        <div class="game-platform">
+                            <i class="fab fa-playstation"></i>
+                        </div>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i> 4.5
+                        </div>
+                        <div class="game-progress">
+                            <div class="game-progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="game-completion-badge">
+                            <i class="fas fa-check"></i> 完成
+                        </div>
+                        <div class="game-info">
+                            <div class="game-title">
+                                <i class="fas fa-check-circle"></i>最终幻想VII 重制版
+                            </div>
+                            <div class="game-hours">65小时 | 已完成</div>
+                            <div>
+                                <span class="game-tag">角色扮演</span>
+                                <span class="game-tag">剧情</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="https://via.placeholder.com/280x160/8b0000/ffffff?text=God+of+War" alt="游戏封面" class="game-cover">
+                        <div class="game-platform">
+                            <i class="fab fa-playstation"></i>
+                        </div>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i> 4.6
+                        </div>
+                        <div class="game-progress">
+                            <div class="game-progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="game-completion-badge">
+                            <i class="fas fa-trophy"></i> 100%
+                        </div>
+                        <div class="game-info">
+                            <div class="game-title">
+                                <i class="fas fa-trophy"></i>战神：诸神黄昏
+                            </div>
+                            <div class="game-hours">45小时 | 100%完成度</div>
+                            <div>
+                                <span class="game-tag">动作</span>
+                                <span class="game-tag">冒险</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="https://via.placeholder.com/280x160/696969/ffffff?text=Sekiro" alt="游戏封面" class="game-cover">
+                        <div class="game-platform">
+                            <i class="fab fa-steam"></i>
+                        </div>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i> 4.3
+                        </div>
+                        <div class="game-progress">
+                            <div class="game-progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="game-completion-badge">
+                            <i class="fas fa-trophy"></i> 100%
+                        </div>
+                        <div class="game-info">
+                            <div class="game-title">
+                                <i class="fas fa-trophy"></i>只狼：影逝二度
+                            </div>
+                            <div class="game-hours">72小时 | 100%完成度</div>
+                            <div>
+                                <span class="game-tag">动作</span>
+                                <span class="game-tag">困难</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="https://via.placeholder.com/280x160/9400d3/ffffff?text=Cyberpunk" alt="游戏封面" class="game-cover">
+                        <div class="game-platform">
+                            <i class="fab fa-steam"></i>
+                        </div>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i> 4.7
+                        </div>
+                        <div class="game-progress">
+                            <div class="game-progress-fill" style="width: 100%;"></div>
+                        </div>
+                        <div class="game-completion-badge">
+                            <i class="fas fa-check"></i> 完成
+                        </div>
+                        <div class="game-info">
+                            <div class="game-title">
+                                <i class="fas fa-check-circle"></i>赛博朋克2077
+                            </div>
+                            <div class="game-hours">68小时 | 已完成</div>
+                            <div>
+                                <span class="game-tag">角色扮演</span>
+                                <span class="game-tag">科幻</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="game-item">
+                        <img src="https://via.placeholder.com/280x160/006400/ffffff?text=Hogwarts" alt="游戏封面" class="game-cover">
+                        <div class="game-platform">
+                            <i class="fab fa-steam"></i>
+                        </div>
+                        <div class="game-rating">
+                            <i class="fas fa-star"></i> 4.4
+                        </div>
+                        <div class="game-progress">
+                            <div class="game-progress-fill" style="width: 75%;"></div>
+                        </div>
+                        <div class="game-completion-badge">
+                            <i class="fas fa-play"></i> 75%
+                        </div>
+                        <div class="game-info">
+                            <div class="game-title">
+                                <i class="fas fa-gamepad"></i>霍格沃茨之遗
+                            </div>
+                            <div class="game-hours">52小时 | 正在进行中</div>
+                            <div>
+                                <span class="game-tag">角色扮演</span>
+                                <span class="game-tag">开放世界</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="theme-switcher">
+        <i class="fas fa-moon"></i>
+    </div>
+    
+    <script>
+        // 主题切换功能
+        const themeSwitcher = document.querySelector('.theme-switcher');
+        const body = document.body;
+        
+        themeSwitcher.addEventListener('click', () => {
+            body.classList.toggle('light-theme');
+            const icon = themeSwitcher.querySelector('i');
+            if (body.classList.contains('light-theme')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+        
+        // 游戏卡片点击效果
+        const gameItems = document.querySelectorAll('.game-item');
+        gameItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // 这里可以添加跳转到游戏详情页的逻辑
+                console.log('跳转到游戏详情页');
+            });
+        });
+        
+        // 标签页切换功能
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                // 这里可以添加切换内容的逻辑
+                console.log('切换到标签页:', tab.textContent);
+            });
+        });
+        
+        // 筛选按钮功能
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                // 这里可以添加筛选逻辑
+                console.log('筛选条件:', btn.textContent);
+            });
+        });
+    </script>
+</body>
+</html>

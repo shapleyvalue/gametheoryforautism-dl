@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏天堂 - 多游戏导航</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8a7cff;  
+            --secondary-color: #b8acff; 
+            --accent-color: #6bb8ff;   
+            --light-bg: #f5f7ff;       
+            --lighter-bg: #ffffff;     
+            --card-bg: #ffffff;        
+            --text-color: #333344;     
+            --text-muted: #666677;     
+            --border-color: #e0e0ff;   
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 导航栏样式 */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn-register {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(138, 124, 255, 0.2);
+        }
+
+        .btn-login:hover {
+            background-color: rgba(107, 184, 255, 0.1);
+        }
+
+        /* 主要内容区域 */
+        .main-container {
+            display: flex;
+            flex: 1;
+            padding: 2rem 5%;
+            gap: 2rem;
+        }
+
+        .main-content {
+            flex: 3;
+        }
+
+        .sidebar {
+            flex: 1;
+        }
+
+        /* 页脚样式 */
+        footer {
+            background-color: var(--lighter-bg);
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-icons a {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* 主页样式 */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(245, 247, 255, 0.9) 100%);
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 20px rgba(138, 124, 255, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--accent-color), var(--primary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 5px 15px rgba(138, 124, 255, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 25px rgba(138, 124, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        /* 侧边栏样式 */
+        .sidebar-card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 5px 15px rgba(138, 124, 255, 0.1);
+        }
+
+        .sidebar-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .popular-games {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .game-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .game-item:hover {
+            background-color: rgba(138, 124, 255, 0.1);
+        }
+        
+.auth-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.5rem 1.5rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-login {
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-register {
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+  background-color: #b4a7d6;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.dl {
+  text-decoration: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+        .game-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        dl a:hover, dl a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .game-info {
+            flex: 1;
+        }
+
+        .game-name {
+            font-weight: 600;
+        }
+
+        .game-category {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .main-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-gamepad"></i>
+            <span>游戏天堂</span>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">主页</a></li>
+                <li><a href="gamecenter.html">游戏中心</a></li>
+                <li><a href="denglu.html">立即注册</a></li>
+                <li><a href="myself.html">个人中心</a></li>
+            </ul>
+        </nav>
+        
+        <div class="auth-buttons">
+            <button class="btn btn-login"><a href="denglu.html" class="dl">登录</a></button>
+            <button class="btn btn-register"><a href="denglu.html" class="dl">注册</a></button>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <div class="main-container">
+        <!-- 主体内容 -->
+        <main class="main-content">
+            <div class="hero">
+                <h1>欢迎来到游戏天堂</h1>
+                <p>一站式游戏导航平台，为您精选各类热门游戏，提供便捷的游戏入口和个性化推荐。无论是动作冒险、策略竞技还是休闲益智，这里总有适合您的游戏！</p>
+                <div class="auth-buttons">
+                    <button class="btn btn-login"><a href="denglu.html">登录账户</a></button>
+                    <button class="btn btn-register"><a href="denglu.html">立即注册</a></button>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>海量游戏</h3>
+                    <p>收录数百款热门游戏，涵盖多种类型和平台，每日更新最新游戏资讯。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>极速体验</h3>
+                    <p>优化游戏加载速度，提供稳定流畅的游戏体验，无需下载，点击即玩。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>社区互动</h3>
+                    <p>加入游戏社区，与志同道合的玩家交流心得，组队开黑，分享游戏乐趣。</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- 右侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">热门游戏</h3>
+                <div class="popular-games">
+                    <div class="game-item">
+                        <div class="game-icon">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                        <div class="game-info">
+                            <div class="game-name"><a href="JDSTB.html">剪刀石头布</a></div>
+                            <div class="game-category">益智 · 多人</div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-item">
+                        <div class="game-icon">
+                            <i class="fas fa-chess"></i>
+                        </div>
+                        <div class="game-info">
+                            <div class="game-name"><a href="qt.html">囚徒困境</a></div>
+                            <div class="game-category">逻辑思维 · 单人</div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-item">
+                        <div class="game-icon">
+                            <i class="fas fa-dragon"></i>
+                        </div>
+                        <div class="game-info">
+                            <div class="game-name">等待添加</div>
+                            <div class="game-category">————</div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-item">
+                        <div class="game-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="game-info">
+                            <div class="game-name">等待添加</div>
+                            <div class="game-category">————</div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-item">
+                        <div class="game-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <div class="game-info">
+                            <div class="game-name">等待添加</div>
+                            <div class="game-category">————</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">游戏分类</h3>
+                <div class="game-categories">
+                    <div class="game-item">
+                        <div class="game-icon">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                        <div class="game-info">
+                            <div class="game-name">射击游戏</div>
+                            <div class="game-category">32款游戏</div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-item">
+                        <div class="game-icon">
+                            <i class="fas fa-chess"></i>
+                        </div>
+                        <div class="game-info">
+                            <div class="game-name">策略游戏</div>
+                            <div class="game-category">28款游戏</div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-item">
+                        <div class="game-icon">
+                            <i class="fas fa-dragon"></i>
+                        </div>
+                        <div class="game-info">
+                            <div class="game-name">角色扮演</div>
+                            <div class="game-category">45款游戏</div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-item">
+                        <div class="game-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="game-info">
+                            <div class="game-name">体育竞技</div>
+                            <div class="game-category">22款游戏</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i>
+                <span>游戏天堂</span>
+            </div>
+            <p style="max-width: 600px; color: var(--text-muted);">一站式游戏导航平台，为您提供最热门的游戏资源，最便捷的游戏体验，最活跃的游戏社区。</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="copyright">© 2026 </p>
+        </div>
+    </footer>
+</body>
+</html>

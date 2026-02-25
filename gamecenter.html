@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>游戏中心 - 畅玩无限</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #1a1a2e;
+            color: #e6e6e6;
+        }
+        
+        /* 导航栏样式 */
+        .navbar {
+            background-color: #16213e;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #0f3460;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: #e6e6e6;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #4facfe;
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-bar input {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            background-color: #2e3b5c;
+            color: white;
+        }
+        
+        .search-bar button {
+            margin-left: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: none;
+            background-color: #4facfe;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-bar button:hover {
+            background-color: #00f2fe;
+        }
+        
+        /* 主要内容区 */
+        .main-content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 分类筛选 */
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .category-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            border: none;
+            background-color: #2e3b5c;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-btn:hover {
+            background-color: #4facfe;
+            transform: translateY(-2px);
+        }
+        
+        .category-btn.active {
+            background-color: #4facfe;
+        }
+        
+        /* 游戏展示区 */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .game-card {
+            background-color: #2e3b5c;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .game-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .game-info {
+            padding: 1rem;
+        }
+        
+        .game-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #e6e6e6;
+        }
+        
+        .game-genre {
+            font-size: 0.8rem;
+            color: #a8a8a8;
+            margin-bottom: 0.5rem;
+        }
+        
+        .game-rating {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        
+        .stars {
+            color: #ffd700;
+            margin-right: 0.3rem;
+        }
+        
+        .play-btn {
+            display: block;
+            width: 100%;
+            padding: 0.7rem;
+            background-color: #4facfe;
+            color: white;
+            border: none;
+            border-radius: 0 0 10px 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+        
+        .play-btn:hover {
+            background-color: #00f2fe;
+        }
+        
+        /* 页脚 */
+        .footer {
+            background-color: #16213e;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: #a8a8a8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #4facfe;
+        }
+        
+        .copyright {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .search-bar {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .search-bar input {
+                width: 70%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">游戏中心</div>
+        <div class="nav-links">
+            <a href="index.html">回到首页</a>
+            <a href="denglu.html">立即注册</a>
+            <a href="myself.html">个人中心</a>
+        </div>
+        <div class="search-bar">
+            <input type="text" placeholder="搜索游戏...">
+            <button>搜索</button>
+        </div>
+    </nav>
+    
+    <!-- 主要内容区 -->
+    <div class="main-content">
+        <!-- 分类筛选 -->
+        <div class="category-filter">
+            <button class="category-btn active">全部游戏</button>
+            <button class="category-btn">动作游戏</button>
+            <button class="category-btn">角色扮演</button>
+            <button class="category-btn">策略游戏</button>
+            <button class="category-btn">休闲游戏</button>
+            <button class="category-btn">竞技游戏</button>
+            <button class="category-btn">独立游戏</button>
+        </div>
+        
+        <!-- 游戏展示区（仅保留2个游戏） -->
+        <div class="games-grid">
+            <!-- 游戏卡片1 -->
+            <div class="game-card">
+                <div class="game-info">
+                    <h3 class="game-title"><a href="JDSTB.html">剪刀石头布</a></h3>
+                    <p class="game-genre">益智 / 多人</p>
+                    <div class="game-rating">
+                        <span class="stars">★★★★☆</span> 4.5
+                    </div>
+                </div>
+                <button class="play-btn">立即游玩</button>
+            </div>
+            
+            <!-- 游戏卡片2 -->
+            <div class="game-card">
+                <div class="game-info">
+                    <h3 class="game-title"><a href="qt.html">囚徒困境</a></h3>
+                    <p class="game-genre">角色扮演 / MMORPG</p>
+                    <div class="game-rating">
+                        <span class="stars">★★★★★</span> 4.8
+                    </div>
+                </div>
+                <button class="play-btn">立即游玩</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#">关于我们</a>
+            <a href="#">联系方式</a>
+            <a href="#">用户协议</a>
+            <a href="#">隐私政策</a>
+            <a href="#">常见问题</a>
+        </div>
+        <p class="copyright">© 2023 游戏中心 版权所有</p>
+    </footer>
+</body>
+</html>
